@@ -31,13 +31,13 @@ Mais ce modèle est plus conforme à l’approche Unix classique : séparation d
 
 ## 🐳 3. Dans les conteneurs : le root n’est pas le même que sur l’hôte.
 
-- Un conteneur s'exécute souvent en tant que root isolé dans son propre espace utilisateur (namespace). C’est l’utilisateur 0 dans l’espace utilisateur du conteneur.
+Un conteneur s'exécute souvent en tant que root isolé dans son propre espace utilisateur (namespace). C’est l’utilisateur 0 dans l’espace utilisateur du conteneur.
 
-- ⚠️ Mais : si mal configuré (ex: --privileged, montages non sécurisés...), cela peut permettre une évasion vers l’hôte.
+⚠️ Mais : si mal configuré (ex: --privileged, montages non sécurisés...), cela peut permettre une évasion vers l’hôte.
 
-- OK pour utiliser root dans les conteneurs si nécessaire (MariaDB, etc.). Certaines applications (comme MariaDB, PostgreSQL…) requièrent root au démarrage ou à l’installation, mais on peut ensuite abaisser les privilèges. Pour les conteneurs sensibles, on peut envisager d’utiliser un utilisateur non-root dans le `Dockerfile`.
+OK pour utiliser root dans les conteneurs si nécessaire (MariaDB, etc.). Certaines applications (comme MariaDB, PostgreSQL…) requièrent root au démarrage ou à l’installation, mais on peut ensuite abaisser les privilèges. Pour les conteneurs sensibles, on peut envisager d’utiliser un utilisateur non-root dans le `Dockerfile`.
 
-- Mais évite de monter des volumes critiques (/etc, /var/run/docker.sock) sans nécessité.
+Mais il faut éviter de monter des volumes critiques (/etc, /var/run/docker.sock) sans nécessité.
 
 ## 🧱 4. Mesures simples à considérer
 
